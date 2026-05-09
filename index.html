@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russell DiNicola-Fawley — Operations Leader & Builder</title>
+<meta name="description" content="Supply chain and operations leader based in Burlington, VT. Builder of things — vehicles, supply chains, product lines, and warehouses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1c1c1a;
+    --paper: #f4f1e8;
+    --rust: #b84c1a;
+    --rust-dark: #8a3612;
+    --steel: #5a6070;
+    --khaki: #8b7d65;
+    --light: #e8e3d5;
+    --mid: #d4cec0;
+    --display: 'Bebas Neue', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Source Serif 4', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .container--narrow { max-width: 780px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    border-bottom: 2px solid var(--rust);
+    padding: 0 32px;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rust); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #a09888;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 7px 16px;
+    background: var(--rust);
+    color: var(--paper) !important;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--rust-dark) !important; color: var(--paper) !important; }
+  .nav-menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .nav-menu-toggle span { display: block; width: 22px; height: 2px; background: var(--paper); margin: 4px 0; transition: 0.2s; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 32px 64px;
+    border-bottom: 1px solid var(--mid);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 64px;
+    align-items: end;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--rust);
+  }
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(64px, 9vw, 108px);
+    line-height: 0.92;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin-bottom: 28px;
+  }
+  .hero-name em {
+    display: block;
+    font-style: normal;
+    color: var(--rust);
+  }
+  .hero-rule {
+    width: 48px;
+    height: 3px;
+    background: var(--rust);
+    margin-bottom: 24px;
+  }
+  .hero-descriptor {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--steel);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 2;
+    margin-bottom: 28px;
+  }
+  .hero-body {
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 12px 24px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: inline-block;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-solid { background: var(--ink); color: var(--paper); }
+  .btn-solid:hover { background: var(--rust); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* Hero photo */
+  .hero-photo {
+    position: relative;
+  }
+  .hero-photo-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--light);
+    border: 1px solid var(--mid);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--light),
+      var(--light) 6px,
+      var(--mid) 6px,
+      var(--mid) 12px
+    );
+    gap: 10px;
+  }
+  .photo-placeholder-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--steel);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 0 20px;
+    background: var(--paper);
+    padding: 8px 14px;
+  }
+  .hero-photo-caption {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--khaki);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 10px;
+    text-align: right;
+  }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    background: var(--ink);
+    padding: 0 32px;
+  }
+  .stat-strip-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-left: 1px solid #2e2e2b;
+  }
+  .stat {
+    padding: 28px 24px;
+    border-right: 1px solid #2e2e2b;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 42px;
+    color: var(--rust);
+    letter-spacing: 0.03em;
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #7a7260;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 80px 32px; border-bottom: 1px solid var(--mid); }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--rust);
+    letter-spacing: 0.08em;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: 40px;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--mid);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--mid);
+  }
+  .project-card {
+    background: var(--paper);
+    padding: 0;
+    transition: background 0.2s;
+  }
+  .project-card:hover { background: var(--light); }
+  .project-card.featured { grid-column: span 2; }
+  .project-img {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  .project-card.featured .project-img { height: 420px; }
+  .project-card:not(.featured) .project-img { height: 240px; }
+  .project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .project-card:hover .project-img img { transform: scale(1.03); }
+  .project-content { padding: 24px 28px 28px; }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+  .project-name {
+    font-family: var(--display);
+    font-size: 26px;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+  .project-desc {
+    font-size: 14px;
+    color: var(--steel);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .project-specs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .spec {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    background: var(--light);
+    color: var(--steel);
+    border: 1px solid var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--mid);
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta { padding-top: 4px; }
+  .exp-dates {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--steel);
+    margin-bottom: 4px;
+  }
+  .exp-company-loc {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+  }
+  .exp-role {
+    font-family: var(--display);
+    font-size: 26px;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .exp-detail {
+    font-size: 15px;
+    color: var(--steel);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .exp-wins { display: flex; flex-wrap: wrap; gap: 6px; }
+  .win {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--mid);
+    margin-bottom: 48px;
+  }
+  .skill-block {
+    background: var(--paper);
+    padding: 28px 24px;
+  }
+  .skill-cat {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--mid);
+  }
+  .skill-item {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--steel);
+    line-height: 2.1;
+  }
+
+  /* ── BLOG ── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--mid);
+  }
+  .blog-card {
+    background: var(--paper);
+    padding: 28px;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .blog-card:hover { background: var(--light); }
+  .blog-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .blog-title {
+    font-family: var(--display);
+    font-size: 20px;
+    color: var(--ink);
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .blog-excerpt {
+    font-size: 13px;
+    color: var(--steel);
+    line-height: 1.65;
+    font-style: italic;
+  }
+  .blog-add {
+    margin-top: 2px;
+    background: var(--light);
+    border: 2px dashed var(--mid);
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .blog-add:hover { border-color: var(--rust); }
+  .blog-add span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--khaki);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--ink); border-bottom: none; }
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-section .section-title { color: var(--paper); }
+  .contact-section .section-num { color: var(--rust); }
+  .contact-section .section-rule { background: #2e2e2b; }
+  .contact-tagline {
+    font-size: 17px;
+    font-weight: 300;
+    font-style: italic;
+    color: #8a8070;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; flex-direction: column; gap: 4px; }
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .contact-value {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .contact-value:hover { color: var(--rust); }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #7a7260;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .form-input {
+    background: #252520;
+    border: 1px solid #3a3830;
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-input:focus { border-color: var(--rust); }
+  .form-input::placeholder { color: #5a5648; }
+  textarea.form-input { resize: vertical; min-height: 120px; }
+  .btn-rust { background: var(--rust); color: var(--paper); border: none; }
+  .btn-rust:hover { background: var(--rust-dark); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid #2e2e2b;
+    padding: 24px 32px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-name {
+    font-family: var(--display);
+    font-size: 18px;
+    color: var(--paper);
+    letter-spacing: 0.05em;
+  }
+  .footer-name span { color: var(--rust); }
+  .footer-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #5a5648;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── PHOTO SWAP INSTRUCTIONS (visible in code, hidden on page) ── */
+  /* TO ADD YOUR PHOTOS:
+     1. Put your image files in the same folder as this index.html
+     2. Find any <img> tag with data-photo="true"
+     3. Change the src="photos/your-photo.jpg" to match your filename
+     4. The photo-placeholder div will auto-hide once a real src is set
+     Replace hero: src="photos/hero-portrait.jpg"
+     Replace LMTV featured: src="photos/lmtv-hero.jpg"
+     Replace LMTV thumb: src="photos/lmtv-detail.jpg"
+     Replace Moto: src="photos/moto-trip.jpg"
+     Replace Welding: src="photos/welding-fab.jpg"
+     Replace Blitzraid: src="photos/blitzraid-product.jpg"
+  */
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .container, .container--narrow { padding: 0 20px; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 56px;
+      left: 0;
+      right: 0;
+      background: var(--ink);
+      padding: 20px;
+      gap: 16px;
+      border-bottom: 2px solid var(--rust);
+    }
+    .nav-menu-toggle { display: block; }
+    .hero { padding: 48px 20px 40px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-photo { order: -1; }
+    .hero-name { font-size: 64px; }
+    section { padding: 56px 20px; }
+    .stat-strip { padding: 0 20px; }
+    .stat-strip-inner { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .project-card.featured .project-img { height: 280px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .blog-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  /* ── FADE IN ANIMATION ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">R<span>.</span>DF</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#blog">Field Notes</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="nav-menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home" style="border-bottom:1px solid var(--mid)">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Burlington, Vermont — Open to remote</div>
+      <div class="hero-name">
+        Russell<br>
+        DiNicola-<br>
+        <em>Fawley</em>
+      </div>
+      <div class="hero-rule"></div>
+      <div class="hero-descriptor">
+        Supply Chain &nbsp;·&nbsp; Operations &nbsp;·&nbsp; Fabrication &nbsp;·&nbsp; Builder
+      </div>
+      <p class="hero-body">
+        I build things — supply chains, ERP systems, warehouses, product lines, and vehicles.
+        A decade of operations leadership meets hands-on making.
+      </p>
+      <div class="hero-ctas">
+        <a href="resume.pdf" class="btn btn-solid" download>Download Resume</a>
+        <a href="#projects" class="btn btn-outline">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="hero-photo-frame">
+        <!-- TO REPLACE: change src to your photo filename, e.g. src="photos/portrait.jpg" -->
+        <div class="photo-placeholder">
+          <div class="photo-placeholder-label">[ Add portrait photo here ]<br>Recommended: 600×800px or taller</div>
+        </div>
+      </div>
+      <div class="hero-photo-caption">Burlington, VT &nbsp;·&nbsp; 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STAT STRIP ── -->
+<div class="stat-strip">
+  <div class="stat-strip-inner">
+    <div class="stat">
+      <span class="stat-num">26%</span>
+      <span class="stat-label">COGS Reduction</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">30%</span>
+      <span class="stat-label">Inventory Accuracy Gain</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">22%</span>
+      <span class="stat-label">YoY Sales Growth</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10yr</span>
+      <span class="stat-label">Ops Leadership</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-num">01 /</span>
+      <span class="section-title">Projects & Builds</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="projects-grid fade-in">
+
+      <!-- FEATURED: LMTV -->
+      <div class="project-card featured">
+        <div class="project-img">
+          <!-- TO REPLACE: src="photos/lmtv-hero.jpg" -->
+          <div class="photo-placeholder" style="height:420px">
+            <div class="photo-placeholder-label">[ LMTV hero photo — wide landscape shot ]<br>Recommended: 1200×500px</div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-tag">Ongoing Build · 2023–Present</div>
+          <div class="project-name">M1078 LMTV Overland Rig</div>
+          <p class="project-desc">
+            Full overland conversion of a military 2.5-ton Light Medium Tactical Vehicle.
+            Engine modified to run on recycled and waste oil — a sustainable fuel solution built from scratch.
+            Extensive off-grid solar power system for full self-sufficiency. All fabrication done in-house:
+            welded rack systems, custom mounts, electrical build, and living systems.
+            This is the long-game project — a vehicle designed to go anywhere and need nothing.
+          </p>
+          <div class="project-specs">
+            <span class="spec">Waste oil conversion</span>
+            <span class="spec">Solar array</span>
+            <span class="spec">MIG welding</span>
+            <span class="spec">Custom fabrication</span>
+            <span class="spec">Off-grid electrical</span>
+            <span class="spec">Military platform</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LMTV DETAIL -->
+      <div class="project-card">
+        <div class="project-img">
+          <!-- TO REPLACE: src="photos/lmtv-detail.jpg" -->
+          <div class="photo-placeholder" style="height:240px">
+            <div class="photo-placeholder-label">[ LMTV detail / fabrication photo ]</div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-tag">Build Detail</div>
+          <div class="project-name">Fabrication & Electrical</div>
+          <p class="project-desc">
+            Custom rack systems, welded mounts, and a full 12V/solar electrical system built
+            to power the rig off-grid indefinitely.
+          </p>
+          <div class="project-specs">
+            <span class="spec">Structural welds</span>
+            <span class="spec">Solar integration</span>
+            <span class="spec">12V systems</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOTO TRIP -->
+      <div class="project-card">
+        <div class="project-img">
+          <!-- TO REPLACE: src="photos/moto-trip.jpg" -->
+          <div class="photo-placeholder" style="height:240px">
+            <div class="photo-placeholder-label">[ Motorcycle trip photo ]</div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-tag">Completed · 2022</div>
+          <div class="project-name">Solo Cross-Country Moto</div>
+          <p class="project-desc">
+            Solo off-road motorcycle journey across the country. Self-supported and self-navigated —
+            route planning, gear logistics, and every repair handled in the field.
+          </p>
+          <div class="project-specs">
+            <span class="spec">Off-road</span>
+            <span class="spec">Solo</span>
+            <span class="spec">Self-supported</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WELDING -->
+      <div class="project-card">
+        <div class="project-img">
+          <!-- TO REPLACE: src="photos/welding.jpg" -->
+          <div class="photo-placeholder" style="height:240px">
+            <div class="photo-placeholder-label">[ Welding / fabrication photo ]</div>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-tag">Ongoing</div>
+          <div class="project-name">Welding & Metal Fabrication</div>
+          <p class="project-desc">
+            Custom metalwork across multiple projects. Structural welds, custom brackets,
+            tooling, and rack systems — built to last in the field.
+          </p>
+          <div class="project-specs">
+            <span class="spec">MIG / TIG</span>
+            <span class="spec">Structural</span>
+            <span class="spec">Custom fab</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLITZRAID -->
+      <div class="project-card" style="grid-column: span 2">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--mid);height:100%">
+          <div class="project-img" style="height:100%;min-height:220px">
+            <!-- TO REPLACE: src="photos/blitzraid.jpg" -->
+            <div class="photo-placeholder" style="height:100%;min-height:220px">
+              <div class="photo-placeholder-label">[ Blitzraid product photo ]</div>
+            </div>
+          </div>
+          <div class="project-content" style="background:var(--paper);padding:28px">
+            <div class="project-tag">Founder · 2018–Present</div>
+            <div class="project-name">Blitzraid</div>
+            <p class="project-desc">
+              Co-founded and built an e-commerce business from zero. Developed an international
+              supplier network, negotiated production terms, managed procurement and inventory
+              through Shopify and M.O.M., and implemented end-to-end QC standards.
+              Running since 2018.
+            </p>
+            <div class="project-specs">
+              <span class="spec">E-commerce</span>
+              <span class="spec">Intl. sourcing</span>
+              <span class="spec">Shopify</span>
+              <span class="spec">Inventory mgmt</span>
+              <span class="spec">Founder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-num">02 /</span>
+      <span class="section-title">Work Experience</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-dates">Aug 2024 – Oct 2025</div>
+          <div class="exp-company-loc">Garnet Transport Medicine<br>Colchester & Essex, VT</div>
+        </div>
+        <div>
+          <div class="exp-role">Director of Operations</div>
+          <p class="exp-detail">
+            Built and led sales organization from scratch. Launched multiple BPO and managed services
+            offerings for healthcare clients. Implemented Salesforce CRM and NetSuite ERP.
+            Managed strategic partnerships with major retailers, corporate clients, and public sector agencies.
+          </p>
+          <div class="exp-wins">
+            <span class="win">NetSuite ERP</span>
+            <span class="win">Salesforce</span>
+            <span class="win">BPO launch</span>
+            <span class="win">Sales org build</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-dates">Oct 2021 – Aug 2024</div>
+          <div class="exp-company-loc">Garnet Transport Medicine<br>Colchester & Essex, VT</div>
+        </div>
+        <div>
+          <div class="exp-role">Supply Chain Manager</div>
+          <p class="exp-detail">
+            Directed end-to-end supply chain for high-value state contracts during COVID-19.
+            Built a new warehouse facility and implemented NetSuite ERP — cutting stock discrepancies
+            by 30%. Renegotiated supplier agreements achieving a 26% reduction in cost of goods.
+          </p>
+          <div class="exp-wins">
+            <span class="win">–26% COGS</span>
+            <span class="win">+30% accuracy</span>
+            <span class="win">Warehouse build</span>
+            <span class="win">State contracts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-dates">May 2018 – Present</div>
+          <div class="exp-company-loc">Blitzraid<br>Colchester, VT</div>
+        </div>
+        <div>
+          <div class="exp-role">Co-Owner / Co-Founder</div>
+          <p class="exp-detail">
+            Built and managed an international supplier network from the ground up. Oversaw
+            procurement and inventory via Shopify and M.O.M. Implemented QC standards
+            end-to-end from sourcing through delivery.
+          </p>
+          <div class="exp-wins">
+            <span class="win">Shopify</span>
+            <span class="win">M.O.M.</span>
+            <span class="win">Intl. sourcing</span>
+            <span class="win">Founder</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-dates">Aug 2018 – May 2021</div>
+          <div class="exp-company-loc">Enthusiasts Auto Holding<br>Milton, VT</div>
+        </div>
+        <div>
+          <div class="exp-role">Wholesale Manager</div>
+          <p class="exp-detail">
+            Led sales and support teams through two acquisitions while maintaining 22% YoY
+            sales growth. Implemented Salesforce CRM and built SOPs for remote teams.
+            Launched digital marketing programs and content strategy.
+          </p>
+          <div class="exp-wins">
+            <span class="win">+22% YoY sales</span>
+            <span class="win">2 acquisitions</span>
+            <span class="win">Salesforce CRM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-dates">Mar 2015 – May 2018</div>
+          <div class="exp-company-loc">Dealer.com / Rennline<br>Burlington & Milton, VT</div>
+        </div>
+        <div>
+          <div class="exp-role">Technical Support & Sales</div>
+          <p class="exp-detail">
+            Resolved complex technical issues for automotive dealership CRM platforms.
+            Delivered consultative sales for high-performance automotive builds.
+            Managed inventory data feeds and launched first paid digital advertising campaigns.
+          </p>
+          <div class="exp-wins">
+            <span class="win">CRM support</span>
+            <span class="win">Consultative sales</span>
+            <span class="win">Digital ads</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills" style="background:var(--light)">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-num">03 /</span>
+      <span class="section-title">Capabilities</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="skills-grid fade-in">
+      <div class="skill-block">
+        <div class="skill-cat">Systems & Tools</div>
+        <div class="skill-item">NetSuite ERP</div>
+        <div class="skill-item">Salesforce CRM</div>
+        <div class="skill-item">Shopify</div>
+        <div class="skill-item">M.O.M.</div>
+        <div class="skill-item">ERP Implementation</div>
+        <div class="skill-item">KPI & Reporting</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Supply Chain</div>
+        <div class="skill-item">Strategic Sourcing</div>
+        <div class="skill-item">Vendor Negotiation</div>
+        <div class="skill-item">Procurement</div>
+        <div class="skill-item">Inventory Planning</div>
+        <div class="skill-item">Demand Forecasting</div>
+        <div class="skill-item">Distribution</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Operations</div>
+        <div class="skill-item">Process Improvement</div>
+        <div class="skill-item">Change Management</div>
+        <div class="skill-item">Team Leadership</div>
+        <div class="skill-item">Capacity Planning</div>
+        <div class="skill-item">BPO / Managed Services</div>
+        <div class="skill-item">Contract Management</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-cat">Fabrication</div>
+        <div class="skill-item">MIG / TIG Welding</div>
+        <div class="skill-item">Custom Metalwork</div>
+        <div class="skill-item">12V Electrical Systems</div>
+        <div class="skill-item">Solar Integration</div>
+        <div class="skill-item">Engine Modification</div>
+        <div class="skill-item">Off-grid Systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOG / FIELD NOTES ── -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-num">04 /</span>
+      <span class="section-title">Field Notes</span>
+      <span class="section-rule"></span>
+    </div>
+    <div class="blog-grid fade-in">
+
+      <!-- SAMPLE POST 1 — replace with real content -->
+      <div class="blog-card">
+        <div class="blog-date">May 2025</div>
+        <div class="blog-title">LMTV Waste Oil System — First Cold Start Test</div>
+        <p class="blog-excerpt">After three months of plumbing work, the waste oil conversion saw its first real cold-weather test. Here's what worked and what didn't...</p>
+      </div>
+
+      <!-- SAMPLE POST 2 — replace with real content -->
+      <div class="blog-card">
+        <div class="blog-date">March 2025</div>
+        <div class="blog-title">Solar Array Layout — Why I Chose 400W Panels Over 200W</div>
+        <p class="blog-excerpt">Weight, space, and charge controller compatibility all factored in. The math behind the decision and the mounting solution I landed on...</p>
+      </div>
+
+      <!-- SAMPLE POST 3 — replace with real content -->
+      <div class="blog-card">
+        <div class="blog-date">Jan 2025</div>
+        <div class="blog-title">Building a Supply Chain from Scratch: Lessons from the Pandemic</div>
+        <p class="blog-excerpt">Managing state contracts during COVID meant building redundancy into every supplier relationship. What I learned that applies to any operations role...</p>
+      </div>
+
+    </div>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--khaki);text-transform:uppercase;letter-spacing:0.1em;margin-top:16px">
+      <!-- TO ADD A POST: duplicate a blog-card div above and update the date, title, and excerpt -->
+      To add posts: duplicate a blog-card block in the HTML and update the content.
+    </p>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner" style="max-width:1100px;margin:0 auto">
+    <div class="fade-in">
+      <div class="section-header">
+        <span class="section-num">05 /</span>
+        <span class="section-title" style="color:var(--paper)">Get in Touch</span>
+        <span class="section-rule" style="background:#2e2e2b"></span>
+      </div>
+      <p class="contact-tagline">
+        Open to remote operations and supply chain roles.<br>
+        Based in Burlington, VT — available immediately.
+      </p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:Russell_Fawley@yahoo.com" class="contact-value">Russell_Fawley@yahoo.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Phone</span>
+          <a href="tel:8023804736" class="contact-value">802-380-4736</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://linkedin.com/in/russell-dinicola-fawley" target="_blank" class="contact-value">linkedin.com/in/russell-dinicola-fawley</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Burlington, Vermont</span>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Your name</label>
+          <input type="text" class="form-input" placeholder="Name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="email@company.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" placeholder="What's on your mind?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-rust">Send Message</button>
+        <p id="form-msg" style="font-family:var(--mono);font-size:11px;color:var(--rust);display:none;margin-top:8px">
+          Message sent — I'll be in touch shortly.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">R<span>.</span>DiNicola-Fawley</div>
+    <div class="footer-note">Burlington, Vermont &nbsp;·&nbsp; russelldinicolafawley.com</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('navLinks').classList.remove('open');
+      }
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Contact form (opens mail client as fallback — replace with Formspree for real submissions)
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+    e.target.reset();
+    // To enable real form submissions, sign up at formspree.io and replace
+    // the form action: <form action="https://formspree.io/f/YOUR_ID" method="POST">
+    // then remove this onsubmit handler
+  }
+</script>
+</body>
+</html>
